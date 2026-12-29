@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Version log",
 };
 
+// UTC on both ends, so the stored YYYY-MM-DD never shifts by a day.
+const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+
 export default async function VersionLogPage() {
   const versions = await getVersionLog();
 
@@ -17,6 +20,11 @@ export default async function VersionLogPage() {
         {versions.map(({ slug, entry }) => (
           <section key={slug} id={`version-${slug}`} className="version-log__entry">
             <h2>Version {entry.version}</h2>
+            {entry.date ? (
+              <p className="version-log__date">
+                <time dateTime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
+              </p>
+            ) : null}
             <MarkdocContent content={entry.content} />
             <hr className="version-log__divider" />
           </section>

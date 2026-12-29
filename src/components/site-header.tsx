@@ -43,6 +43,7 @@ export async function SiteHeader() {
           {process.env.NODE_ENV === "development" ? (
             <>
               <Link className="page-tools__link" href="/edit-sections">Essay section tools</Link>
+              <Link className="page-tools__link" href="/placeholders" target="_self">Placeholders</Link>
               <InlineEditToggle />
             </>
           ) : null}

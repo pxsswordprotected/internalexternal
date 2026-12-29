@@ -58,6 +58,7 @@ export default config({
       format: { contentField: "content" },
       schema: {
         version: fields.slug({ name: { label: "Version" } }),
+        date: fields.date({ label: "Release date", description: "Leave blank for none." }),
         content: richText("Version notes"),
       },
     }),

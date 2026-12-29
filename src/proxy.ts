@@ -16,5 +16,6 @@ export const config = {
     "/api/keystatic/:path*",
     "/api/inline-edit/:path*",
     "/edit-sections/:path*",
+    "/placeholders/:path*",
   ],
 };
